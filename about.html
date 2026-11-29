@@ -126,11 +126,25 @@ footer a { color: var(--gold); text-decoration: none; }
   .info-row { grid-template-columns: 1fr; gap: 4px; }
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://zerotocommission.com/about.html",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://zerotocommission.com/about.html#keath",
+    "name": "Keath",
+    "url": "https://zerotocommission.com/about.html",
+    "worksFor": { "@type": "Organization", "@id": "https://zerotocommission.com/#org", "name": "Zero to Commission", "url": "https://zerotocommission.com/" }
+  }
+}
+</script>
 </head>
 <body>
 
 <nav class="topbar">
-  <a href="index.html" class="topbar-back" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;">
+  <a href="/" class="topbar-back" style="text-decoration:none;display:inline-flex;align-items:center;gap:10px;">
     <svg width="22" height="22" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
       <polygon points="14,1 27,8 27,20 14,27 1,20 1,8" fill="none" stroke="#C8A45A" stroke-width="1.4"/>
       <polygon points="14,4.5 24,10 24,18 14,23.5 4,18 4,10" fill="rgba(200,164,90,0.08)" stroke="#C8A45A" stroke-width="0.6"/>
@@ -138,7 +152,7 @@ footer a { color: var(--gold); text-decoration: none; }
     </svg>
     <span style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:#C8A45A;">Zero to Commission</span>
   </a>
-  <a href="index.html" class="topbar-back">← Back to Sales Page</a>
+  <a href="/" class="topbar-back">← Back to Sales Page</a>
 </nav>
 
 <div class="page">
@@ -146,6 +160,7 @@ footer a { color: var(--gold); text-decoration: none; }
   <div class="page-eyebrow">About &amp; Standards</div>
   <h1>Who's behind this,<br>and how we work</h1>
 
+  <span id="keath"></span>
   <div class="section-block" id="who">
     <h2>Who runs Zero to Commission</h2>
     <div class="prose">
@@ -204,7 +219,7 @@ footer a { color: var(--gold); text-decoration: none; }
   <div class="divider"></div>
 
   <p style="font-size:13px;color:var(--muted);text-align:center;line-height:1.7;">
-    Last updated: November 2026 · <a href="index.html" style="color:var(--gold);text-decoration:none;">Return to Sales Page</a>
+    Last updated: November 2026 · <a href="/" style="color:var(--gold);text-decoration:none;">Return to Sales Page</a>
   </p>
 
 </div>
