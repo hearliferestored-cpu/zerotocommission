@@ -102,6 +102,15 @@ footer p { margin: 14px 0 0; }
 .signup-form iframe { display: block; width: 100%; height: 520px; border: 0; }
 @media (max-width: 480px) { .signup-form iframe { height: 640px; } }
 .signup-note { font-size: 13px; color: var(--muted, #8a8a99); margin-top: 14px; }
+.emailbox { border: 1px solid var(--gold-border); border-radius: 8px; padding: 20px 22px; margin: 22px 0; background: var(--ink-2); }
+.emailbox h3 { margin-top: 0; }
+.emailbox form { display: flex; gap: 10px; flex-wrap: wrap; }
+.emailbox input[type=email] { flex: 1 1 220px; background: var(--ink); border: 1px solid var(--gold-border); color: var(--off-white); font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 4px; }
+.emailbox .btn { display: inline-block; background: var(--gold); color: var(--ink); font-weight: 500; padding: 12px 22px; border-radius: 4px; margin-top: 0; border: 0; cursor: pointer; font: inherit; }
+.emailbox .btn:disabled { opacity: 0.6; cursor: default; }
+.emf-msg { font-weight: 500; margin: 10px 0 0; min-height: 1em; }
+.emf-note { font-size: 14px; color: var(--muted-light); margin-bottom: 0; }
+.sr, .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .mid-cta { border-left: 3px solid var(--gold); background: var(--ink-2); padding: 14px 18px; margin: 32px 0; border-radius: 4px; }
 .mid-cta p { margin: 0; }
 
@@ -154,7 +163,7 @@ footer p { margin: 14px 0 0; }
 <article>
 <h1>Free Affiliate Niche Picker for Beginners</h1>
 <p class="lede">Can't decide between a few topics? Enter up to three, answer five yes/no questions for each, and see which one fits a beginner best. It also flags niches that need extra care, or that are best avoided for now.</p>
-<p class="meta">Zero to Commission · Updated November 27, 2026 · Runs in your browser; nothing you type is sent anywhere</p>
+<p class="meta">Zero to Commission · Updated November 27, 2026 · Runs in your browser; nothing you type is sent anywhere unless you choose to email your results to yourself</p>
 
 <p class="note">Disclosure: Zero to Commission sells a beginner course on affiliate marketing, linked at the end of this page. We earn money if you buy it. This tool contains no affiliate links. It scores how well a topic fits a beginner, based on your own answers. It doesn't predict sales or income, and no niche guarantees results.</p>
 
@@ -182,6 +191,7 @@ footer p { margin: 14px 0 0; }
 
 <h2>Your results</h2>
 <div id="out" aria-live="polite"><p class="out-empty">Turn on JavaScript to see your results.</p></div>
+<div id="emailbox" class="emailbox"></div>
 
 <div class="mid-cta"><p><strong>Free:</strong> the First Offer Checklist, ten yes/no questions to ask before you promote any offer in your niche. <a href="#signup">Get it by email</a>.</p></div>
 
@@ -211,7 +221,7 @@ footer p { margin: 14px 0 0; }
 <h3>Should I avoid a niche the tool flags?</h3>
 <p>&quot;Extra care&quot; doesn't mean never. It means checking every offer strictly and making no claims you can't back up. &quot;Avoid for now&quot; is for topics that need professional qualifications to advise on, which we wouldn't recommend to a beginner.</p>
 <h3>Do you save what I type?</h3>
-<p>No. The niche picker runs entirely in your browser.</p>
+<p>No. The niche picker runs in your browser. &quot;Copy link to these results&quot; gives you a link that reopens your topics and answers. If you choose &quot;Email it to me&quot;, your email address and that link (which includes your topics and answers) go to Brevo, our email provider, so we can send it to you.</p>
 
 <div class="cta" id="signup">
 <h2>Picked a niche? Check your first offer</h2>
@@ -329,7 +339,7 @@ footer p { margin: 14px 0 0; }
     }).join('');
 
     html += '<span id="sum" hidden>' + esc('My niche picker results (zerotocommission.com/tools/niche-picker/):\n' + summary.join('\n')) + '</span>';
-    html += '<button type="button" class="copy" data-t="sum">Copy results</button><button type="button" class="copy reset" id="reset">Clear answers</button>';
+    html += '<button type="button" class="copy" data-t="sum">Copy results</button><button type="button" class="copy" id="lnk">Copy link to these results</button><button type="button" class="copy reset" id="reset">Clear answers</button>';
     html += '<p class="hint">This scores fit for a beginner from your own answers. It isn\'t a forecast of sales or income.</p>';
     out.innerHTML = html;
   }
@@ -342,14 +352,33 @@ footer p { margin: 14px 0 0; }
   });
   Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (b) { b.setAttribute('data-l', b.textContent); });
   out.addEventListener('click', function (e) {
+    if (e.target.id === 'lnk') { copyText(e.target, link()); return; }
     if (e.target.id === 'reset') { Array.prototype.forEach.call(cards.querySelectorAll('input:checked'), function (c) { c.checked = false; }); build(); return; }
     var b = e.target.closest('.copy'); if (b && b.getAttribute('data-t')) copyText(b, document.getElementById(b.getAttribute('data-t')).textContent);
   });
+  // Restore saved results from the link (?t0=&t1=&t2=topics, a=15 answers as y/u/n/-).
+  var qs = new URLSearchParams(location.search);
+  if (qs.has('t0') || qs.has('a')) {
+    T.forEach(function (inp, i) { inp.value = (qs.get('t' + i) || '').slice(0, 60); });
+    var sa = qs.get('a') || '';
+    for (var i = 0; i < 3; i++) for (var j = 0; j < 5; j++) {
+      var ch = sa.charAt(i * 5 + j), r = /^[yun]$/.test(ch) && cards.querySelector('input[name=a' + i + j + '][value=' + ch + ']');
+      if (r) r.checked = true;
+    }
+  }
+  function link() {
+    var q = new URLSearchParams();
+    T.forEach(function (inp, i) { q.set('t' + i, inp.value.trim()); });
+    q.set('a', [0, 1, 2].map(function (i) { return answers(i).map(function (x) { return x || '-'; }).join(''); }).join(''));
+    return location.origin + location.pathname + '?' + q.toString();
+  }
+  window.ztcResults = { link: link, noun: 'results' };
   document.getElementById('gen').addEventListener('input', build);
   document.getElementById('gen').addEventListener('change', build);
   build();
 
 })();
 </script>
+<script src="/tools/email-results.js" defer></script>
 </body>
 </html>

@@ -191,7 +191,16 @@ select { width: 100%; background: var(--ink); border: 1px solid var(--gold-borde
 .wk ul { margin: 0; }
 .toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 4px; }
 .toolbar .copy { position: static; padding: 10px 16px; font-size: 12px; }
-@media print { header.site, footer, .gen, .toolbar, .cta, .mid-cta, nav.crumbs, .note, .noprint { display: none !important; } body { background: #fff; color: #000; } .wk { border-color: #999; background: #fff; } .wk .where, .wk h3, a { color: #000; } }
+.emailbox { border: 1px solid var(--gold-border); border-radius: 8px; padding: 20px 22px; margin: 22px 0; background: var(--ink-2); }
+.emailbox h3 { margin-top: 0; }
+.emailbox form { display: flex; gap: 10px; flex-wrap: wrap; }
+.emailbox input[type=email] { flex: 1 1 220px; background: var(--ink); border: 1px solid var(--gold-border); color: var(--off-white); font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 4px; }
+.emailbox .btn { margin-top: 0; border: 0; cursor: pointer; font: inherit; }
+.emailbox .btn:disabled { opacity: 0.6; cursor: default; }
+.emf-msg { font-weight: 500; margin: 10px 0 0; min-height: 1em; }
+.emf-note { font-size: 14px; color: var(--muted-light); margin-bottom: 0; }
+.sr, .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+@media print { header.site, footer, .gen, .toolbar, .cta, .mid-cta, .emailbox, nav.crumbs, .note, .noprint { display: none !important; } body { background: #fff; color: #000; } .wk { border-color: #999; background: #fff; } .wk .where, .wk h3, a { color: #000; } }
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -205,7 +214,7 @@ select { width: 100%; background: var(--ink); border: 1px solid var(--gold-borde
 <article>
 <h1>Free 90-Day Posting Planner for Affiliate Beginners</h1>
 <p class="lede">Choose where you'll post and how many posts a week you can keep up. You'll get a 13-week plan with dates, from setup to your first review to deciding what's next.</p>
-<p class="meta">Zero to Commission · Updated November 26, 2026 · Runs in your browser; nothing you type is sent anywhere</p>
+<p class="meta">Zero to Commission · Updated November 26, 2026 · Runs in your browser; nothing you type is sent anywhere unless you choose to email your plan to yourself</p>
 
 <p class="note">Disclosure: Zero to Commission sells a beginner course on affiliate marketing, linked at the end of this page. We earn money if you buy it. This tool contains no affiliate links. It plans your effort; it doesn't predict results.</p>
 
@@ -232,8 +241,9 @@ select { width: 100%; background: var(--ink); border: 1px solid var(--gold-borde
 </form>
 
 <h2>Your 90-day plan</h2>
-<div class="toolbar noprint"><button type="button" class="copy" id="cpy">Copy plan as text</button><button type="button" class="copy" id="prt">Print or save as PDF</button></div>
+<div class="toolbar noprint"><button type="button" class="copy" id="cpy">Copy plan as text</button><button type="button" class="copy" id="prt">Print or save as PDF</button><button type="button" class="copy" id="lnk">Copy link to this plan</button></div>
 <div id="out" aria-live="polite"><p class="out-empty">Turn on JavaScript to use the planner.</p></div>
+<div id="emailbox" class="emailbox noprint"></div>
 
 <div class="mid-cta"><p><strong>Free:</strong> the First Offer Checklist, ten yes/no questions to ask before you promote any offer. <a href="#signup">Get it by email</a>.</p></div>
 
@@ -255,7 +265,7 @@ select { width: 100%; background: var(--ink); border: 1px solid var(--gold-borde
 <h3>What should I track?</h3>
 <p>Views, average watch time, profile visits, link clicks and sales. Our <a href="/tools/affiliate-commission-calculator/">commission calculator</a> turns clicks and sales into a click-to-sale ratio.</p>
 <h3>Do you save my plan?</h3>
-<p>No. It runs in your browser. Copy it or print it to keep it.</p>
+<p>No. It runs in your browser. To keep it, copy it, print it, or use &quot;Copy link to this plan&quot;: the link reopens the same plan. If you choose &quot;Email it to me&quot;, your email address and that link (which includes your topic and platform) go to Brevo, our email provider, so we can send it to you.</p>
 
 <div class="cta" id="signup">
 <h2>Before week 1: pick an offer worth promoting</h2>
@@ -292,6 +302,18 @@ select { width: 100%; background: var(--ink); border: 1px solid var(--gold-borde
   var f = document.getElementById('gen'), out = document.getElementById('out'), txt = '';
   function v(id) { return (document.getElementById(id).value || '').trim(); }
   var st = document.getElementById('start'); var t0 = new Date(); st.value = t0.getFullYear() + '-' + ('0' + (t0.getMonth() + 1)).slice(-2) + '-' + ('0' + t0.getDate()).slice(-2);
+  // Restore a saved plan from the link (?s=start&p=posts&w=where&t=topic&r=ratio).
+  var qs = new URLSearchParams(location.search);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(qs.get('s') || '')) st.value = qs.get('s');
+  if (['2', '3', '4', '5', '7'].indexOf(qs.get('p')) >= 0) document.getElementById('ppw').value = qs.get('p');
+  if (qs.get('w')) document.getElementById('where').value = qs.get('w').slice(0, 60);
+  if (qs.get('t')) document.getElementById('topic').value = qs.get('t').slice(0, 80);
+  if (['3', '4', '5'].indexOf(qs.get('r')) >= 0) f.querySelector('input[name=ratio][value="' + qs.get('r') + '"]').checked = true;
+  function link() {
+    var q = new URLSearchParams({ s: v('start'), p: document.getElementById('ppw').value, w: v('where'), t: v('topic'), r: f.querySelector('input[name=ratio]:checked').value });
+    return location.origin + location.pathname + '?' + q.toString();
+  }
+  window.ztcResults = { link: link, noun: 'plan' };
   function fmt(d) { return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); }
   function build() {
     var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v('start')), d0 = m ? new Date(+m[1], +m[2] - 1, +m[3]) : new Date();
@@ -322,9 +344,11 @@ select { width: 100%; background: var(--ink); border: 1px solid var(--gold-borde
   }
   document.getElementById('cpy').addEventListener('click', function (e) { copyText(e.target, txt); });
   document.getElementById('prt').addEventListener('click', function () { window.print(); });
+  document.getElementById('lnk').addEventListener('click', function (e) { copyText(e.target, link()); });
   f.addEventListener('input', build); f.addEventListener('change', build); build();
 
 })();
 </script>
+<script src="/tools/email-results.js" defer></script>
 </body>
 </html>
