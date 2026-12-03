@@ -3,7 +3,7 @@
    and has <div id="emailbox"></div>. Nothing is sent unless the visitor submits this form.
    It posts the email address and the results link to a Brevo double opt-in form. */
 (function () {
-  var ACTION = 'BREVO_FORM_ACTION_URL';
+  var ACTION = 'https://83b03bdb.sibforms.com/v2/serve/MUIFAK3pVTVDf2ypux4wFoWRBHriXH7sGRgJad_qkbUwP2z3tiryrqDO1r4fHko5JDoEADdV7IG6ACtW4007bKDtDyFkm8H63HbWOz6rJ6W0fSMmhs-mN0XebMGJE5_23FF6U2JKgSrDFxU07pUJUdHJCg2Jd7T0ht-UbM90YaiXjEWle2tfMl-LU5nqHltZAKGqrnN8DgbXiDX2Gg==';
   var box = document.getElementById('emailbox');
   if (!box || !window.ztcResults) return;
   var noun = window.ztcResults.noun || 'results';
