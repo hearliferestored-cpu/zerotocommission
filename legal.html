@@ -27,7 +27,7 @@
   --ink-2: #161622;
   --off-white: #F4F0E8;
   --white: #FDFCFA;
-  --muted: #7A7A90;
+  --muted: #8A8AA0;
   --muted-light: #A8A8B8;
   --font-serif: 'Cormorant Garamond', serif;
   --font-sans: 'Outfit', sans-serif;
@@ -44,16 +44,16 @@ body { background: var(--ink); color: var(--off-white); font-family: var(--font-
   position: sticky; top: 0; z-index: 100;
 }
 .topbar-back {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em;
   color: var(--gold); text-decoration: none; text-transform: uppercase;
-  border: 1px solid var(--gold-border); padding: 8px 16px; transition: all 0.2s;
+  border: 1px solid var(--gold-border); padding: 8px 16px; transition: background-color 0.2s;
 }
 .topbar-back:hover { background: var(--gold-dim); }
 
 .page { max-width: 760px; margin: 0 auto; padding: 64px 24px 100px; }
 
 .page-eyebrow {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em;
   text-transform: uppercase; color: var(--gold);
   display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
 }
@@ -94,14 +94,14 @@ h1 {
 }
 .info-row:last-child { border-bottom: none; }
 .info-label {
-  font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--muted); padding-top: 2px;
 }
 .info-value { font-size: 15px; color: var(--off-white); }
 .info-value a { color: var(--gold); text-decoration: none; }
 .info-value a:hover { text-decoration: underline; }
 
-.prose { font-size: 14px; color: var(--muted-light); line-height: 1.8; }
+.prose { font-size: 15px; color: var(--muted-light); line-height: 1.8; }
 .prose p { margin-bottom: 16px; }
 .prose p:last-child { margin-bottom: 0; }
 .prose strong { color: var(--off-white); }
@@ -120,6 +120,13 @@ footer a { color: var(--gold); text-decoration: none; }
   .section-block { padding: 24px 20px; }
   .info-row { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* accessibility + reading measure */
+html, body { overflow-x: hidden; overflow-x: clip; }
+.prose p, .prose ul, .note { max-width: 33em; }
+.prose a { color: var(--gold-light); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .topbar-back, .btn { transition: none; } }
 </style>
 <script src="/consent.js" defer></script>
 </head>
@@ -134,7 +141,7 @@ footer a { color: var(--gold); text-decoration: none; }
     </svg>
     <span style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:#C8A45A;">Zero to Commission</span>
   </a>
-  <a href="/" class="topbar-back">← Back to Sales Page</a>
+  <a href="/" class="topbar-back">← Home</a>
 </nav>
 
 <div class="page">

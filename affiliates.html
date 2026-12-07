@@ -161,7 +161,7 @@ body {
 }
 .commission-stat .label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--silver);
@@ -184,7 +184,7 @@ body {
   padding: 18px 40px;
   border-radius: 2px;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
   display: inline-flex; align-items: center; gap: 10px;
 }
 .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.3); }
@@ -196,7 +196,7 @@ body {
   padding: 18px 40px;
   border-radius: 2px;
   text-decoration: none;
-  transition: all 0.2s;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
   display: inline-flex; align-items: center; gap: 10px;
 }
 .btn-secondary:hover { border-color: var(--gold); background: rgba(201,168,76,0.05); }
@@ -317,7 +317,7 @@ body {
 .funnel-step:last-child::after { display: none; }
 .funnel-step .step-num {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.15em;
   color: var(--gold);
   text-transform: uppercase;
@@ -393,7 +393,7 @@ body {
 }
 .calc-result-item .r-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--silver);
@@ -426,7 +426,7 @@ body {
   background: var(--ink);
   border: 1px solid rgba(201,168,76,0.12);
   padding: 32px 28px;
-  transition: all 0.25s;
+  transition: border-color 0.25s, transform 0.25s, background-color 0.25s;
   position: relative;
 }
 .tool-card:hover {
@@ -446,7 +446,7 @@ body {
   background: var(--gold);
   color: var(--ink);
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   padding: 4px 8px;
@@ -507,7 +507,7 @@ body {
 .form-group { display: flex; flex-direction: column; gap: 8px; }
 .form-group label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--silver);
@@ -539,7 +539,7 @@ body {
   padding: 20px;
   cursor: pointer;
   border-radius: 2px;
-  transition: all 0.2s;
+  transition: background-color 0.2s;
   width: 100%;
 }
 .submit-btn:hover { background: var(--gold-light); }
@@ -654,6 +654,14 @@ footer .footer-links a:hover { color: var(--gold); }
   .calc-box { padding: 32px 24px; }
   .rules-grid { grid-template-columns: 1fr; }
   .hero-commission-strip { flex-direction: column; }
+}
+
+/* accessibility */
+html, body { overflow-x: hidden; overflow-x: clip; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .btn-primary:hover, .tool-card:hover { transform: none; }
 }
 </style>
 <script src="/consent.js" defer></script>
