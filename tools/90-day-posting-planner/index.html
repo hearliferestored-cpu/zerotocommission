@@ -242,9 +242,9 @@ select { width: 100%; background: var(--ink); border: 1px solid var(--gold-borde
 <script>
 (function () {
 
-  function fb(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
-  function copyText(b, text) { var label = b.textContent; function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fb(text); done(); }); else { fb(text); done(); } }
+  function fb(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); return ok; }
+  function copyText(b, text) { var label = b.textContent; function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); } function fail() { b.textContent = 'Copy failed: select and copy'; setTimeout(function () { b.textContent = label; }, 3000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { if (fb(text)) done(); else fail(); }); else { if (fb(text)) done(); else fail(); } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var f = document.getElementById('gen'), out = document.getElementById('out'), txt = '';
