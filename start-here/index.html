@@ -88,7 +88,7 @@ li { margin-bottom: 8px; }
 strong { font-weight: 500; color: #fff; }
 .lede { font-size: 20px; color: var(--muted-light); }
 .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 28px; }
-.note { background: var(--gold-dim); border-left: 3px solid var(--gold); padding: 14px 18px; font-size: 16px; margin: 24px 0; }
+.note { background: var(--gold-dim); border-radius: 6px; padding: 14px 18px; font-size: 16px; margin: 24px 0; max-width: 33em; }
 .q { border: 1px solid var(--gold-border); border-radius: 6px; padding: 18px 20px; margin: 14px 0; background: var(--ink-2); }
 .q h3 { margin-top: 0; }
 .q p:last-child { margin-bottom: 0; }
@@ -103,7 +103,7 @@ th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; lette
 .btn:hover { background: var(--gold-light); color: var(--ink); }
 .yt { margin: 28px auto; max-width: 540px; }
 .yt-poster, .yt iframe { display: flex; flex-direction: column; justify-content: space-between; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; border: 1px solid var(--gold-border); }
-.yt-poster { position: relative; padding: 26px 22px; text-decoration: none; color: var(--off-white); background: radial-gradient(circle at 30% 20%, rgba(200,164,90,0.22), transparent 60%), linear-gradient(160deg, #1E1E2E, #080810); }
+.yt-poster { position: relative; padding: 26px 22px; text-decoration: none; color: var(--off-white); background: linear-gradient(160deg, #1E1E2E, #080810); }
 .yt-poster:hover { border-color: var(--gold); color: var(--off-white); }
 .yt-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
 .yt-title { font-family: var(--serif); font-size: 30px; line-height: 1.15; }
@@ -121,8 +121,14 @@ footer p { margin: 14px 0 0; }
 ul.guides { padding: 0; }
 .stage { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); display: block; margin: 44px 0 4px; }
 .stage + h2 { margin-top: 0; }
-.mid-cta { border-left: 3px solid var(--gold); background: var(--ink-2); padding: 14px 18px; margin: 32px 0; border-radius: 4px; }
+.mid-cta { border: 1px solid var(--gold); background: var(--gold-dim); padding: 14px 18px; margin: 32px 0; border-radius: 6px; }
 .mid-cta p { margin: 0; }
+
+/* accessibility + reading measure */
+html, body { overflow-x: hidden; overflow-x: clip; }
+main.wrap > p, main.wrap > ul, main.wrap > ol { max-width: 33em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .yt-play { transition: none; } .yt-poster:hover .yt-play { transform: none; } }
 </style>
 <script src="/consent.js" defer></script>
 </head>
