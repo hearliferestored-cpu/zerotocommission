@@ -67,41 +67,17 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="/tools/tools.css">
 <style>
+.gen fieldset:last-child { margin-bottom: 0; }
 :root {
   --gold: #C8A45A; --gold-light: #E2C47E; --gold-dim: rgba(200,164,90,0.12); --gold-border: rgba(200,164,90,0.25);
   --ink: #080810; --ink-2: #161622; --off-white: #F4F0E8; --muted: #8A8AA0; --muted-light: #B4B4C4;
   --red: #E0705F; --green: #4FC48A;
   --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Outfit', 'Segoe UI', Arial, sans-serif; --mono: 'Space Mono', monospace;
 }
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 body { background: var(--ink); color: var(--off-white); font-family: var(--sans); font-size: 18px; line-height: 1.75; font-weight: 300; }
-a { color: var(--gold-light); }
-a:hover { color: var(--gold); }
-.wrap { max-width: 720px; margin: 0 auto; padding: 0 20px; }
-header.site { border-bottom: 1px solid var(--gold-border); padding: 16px 0; }
-header.site a { font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--gold); text-decoration: none; }
-nav.crumbs { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 36px 0 12px; }
-nav.crumbs a { color: var(--muted); }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 6vw, 50px); line-height: 1.1; margin-bottom: 18px; }
-h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 4.5vw, 34px); line-height: 1.2; margin: 52px 0 14px; color: var(--gold-light); }
-h3 { font-size: 19px; font-weight: 500; margin: 28px 0 8px; }
-p, ul, ol { margin-bottom: 18px; }
-ul, ol { padding-left: 24px; }
-li { margin-bottom: 8px; }
-strong { font-weight: 500; color: #fff; }
-.lede { font-size: 20px; color: var(--muted-light); }
-.meta { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-bottom: 28px; }
-.note { background: var(--gold-dim); border-left: 3px solid var(--gold); padding: 14px 18px; font-size: 16px; margin: 24px 0; }
-.cta { border: 1px solid var(--gold); border-radius: 8px; padding: 26px 24px; margin: 40px 0; text-align: center; background: var(--ink-2); }
-.cta h2 { margin-top: 0; }
-footer { border-top: 1px solid var(--gold-border); margin-top: 64px; padding: 32px 0 48px; font-size: 14px; color: var(--muted); text-align: center; }
-footer a { color: var(--muted); margin: 0 10px; }
-footer p { margin: 14px 0 0; }
-.signup-form { margin: 20px auto 0; max-width: 540px; border-radius: 6px; overflow: hidden; }
-.signup-form iframe { display: block; width: 100%; height: 520px; border: 0; }
 @media (max-width: 480px) { .signup-form iframe { height: 640px; } }
-.signup-note { font-size: 13px; color: var(--muted, #8a8a99); margin-top: 14px; }
 .emailbox { border: 1px solid var(--gold-border); border-radius: 8px; padding: 20px 22px; margin: 22px 0; background: var(--ink-2); }
 .emailbox h3 { margin-top: 0; }
 .emailbox form { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -111,21 +87,17 @@ footer p { margin: 14px 0 0; }
 .emf-msg { font-weight: 500; margin: 10px 0 0; min-height: 1em; }
 .emf-note { font-size: 14px; color: var(--muted-light); margin-bottom: 0; }
 .sr, .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.mid-cta { border-left: 3px solid var(--gold); background: var(--ink-2); padding: 14px 18px; margin: 32px 0; border-radius: 4px; }
-.mid-cta p { margin: 0; }
 
 .gen { border: 1px solid var(--gold-border); border-radius: 8px; background: var(--ink-2); padding: 22px 20px; margin: 28px 0; }
 .gen fieldset { border: 0; margin: 0 0 22px; }
-.gen fieldset:last-child { margin-bottom: 0; }
 .gen legend { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
 .gen .field { display: block; font-size: 16px; margin-top: 10px; }
-.gen input[type=text] { width: 100%; background: var(--ink); border: 1px solid var(--gold-border); color: var(--off-white); font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 4px; margin-top: 6px; }
 .gen input:focus, .ans label:focus-within, .chip:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
 .hint { font-size: 14px; color: var(--muted-light); margin: 8px 0 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .chip { background: transparent; border: 1px solid var(--gold-border); color: var(--off-white); font: inherit; font-size: 15px; padding: 6px 12px; border-radius: 4px; cursor: pointer; }
 .chip:hover { border-color: var(--gold); background: var(--gold-dim); }
-.topic { border: 1px solid var(--gold-border); border-radius: 6px; padding: 16px 18px; margin: 14px 0; background: var(--ink); }
+.topic { border-top: 1px solid var(--gold-border); padding: 18px 0 4px; margin: 14px 0 0; }
 .topic h3 { margin: 0 0 10px; font-size: 18px; color: #fff; }
 .qrow { padding: 10px 0; border-top: 1px solid var(--gold-border); }
 .qrow:first-of-type { border-top: 0; }
@@ -167,6 +139,7 @@ footer p { margin: 14px 0 0; }
 
 <p class="note">Disclosure: Zero to Commission sells a beginner course on affiliate marketing, linked at the end of this page. We earn money if you buy it. This tool contains no affiliate links. It scores how well a topic fits a beginner, based on your own answers. It doesn't predict sales or income, and no niche guarantees results.</p>
 
+<h2 class="sr">Score your topics</h2>
 <form class="gen" id="gen" onsubmit="return false">
 <fieldset>
 <legend>1. Your topics (up to 3)</legend>
@@ -250,9 +223,9 @@ footer p { margin: 14px 0 0; }
 <script>
 (function () {
 
-  function fb(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); }
-  function copyText(b, text) { var label = b.textContent; function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); }
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fb(text); done(); }); else { fb(text); done(); } }
+  function fb(t) { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} document.body.removeChild(a); return ok; }
+  function copyText(b, text) { var label = b.textContent; function done() { b.textContent = 'Copied'; setTimeout(function () { b.textContent = label; }, 1500); } function fail() { b.textContent = 'Copy failed: select and copy'; setTimeout(function () { b.textContent = label; }, 3000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { if (fb(text)) done(); else fail(); }); else { if (fb(text)) done(); else fail(); } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   var Q = [
