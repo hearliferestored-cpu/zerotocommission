@@ -83,7 +83,7 @@
   --ink-3: #1E1E2E;
   --off-white: #F4F0E8;
   --white: #FDFCFA;
-  --muted: #7A7A90;
+  --muted: #8A8AA0;
   --muted-light: #A8A8B8;
   --red: #D94F3D;
   --green: #3DB87A;
@@ -103,6 +103,7 @@ body {
   font-size: 17px;
   line-height: 1.7;
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* ── GRAIN OVERLAY ── */
@@ -131,6 +132,7 @@ body::after {
 /* ── HERO ── */
 .hero {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   text-align: center;
   padding: 80px 24px 100px;
@@ -170,7 +172,7 @@ body::after {
 .eyebrow {
   display: inline-flex; align-items: center; gap: 10px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
@@ -235,7 +237,7 @@ body::after {
 }
 .proof-label {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--muted);
@@ -262,7 +264,7 @@ body::after {
   border: none;
   cursor: pointer;
   text-decoration: none;
-  transition: all 0.25s;
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s;
   position: relative;
   overflow: hidden;
 }
@@ -318,7 +320,7 @@ body::after {
 }
 .section-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--gold);
@@ -424,7 +426,7 @@ body::after {
   background: var(--ink-2);
   border: 1px solid rgba(200,164,90,0.1);
   overflow: hidden;
-  transition: all 0.25s;
+  transition: border-color 0.25s, background-color 0.25s;
   cursor: pointer;
 }
 .module-item:hover { border-color: rgba(200,164,90,0.35); }
@@ -520,7 +522,7 @@ body::after {
   content: 'BONUS';
   position: absolute; top: 16px; right: -24px;
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   background: var(--gold);
   color: var(--ink);
@@ -535,7 +537,7 @@ body::after {
   color: var(--gold);
   line-height: 1;
   flex-shrink: 0;
-  opacity: 0.4;
+  opacity: 0.6;
 }
 .bonus-info h3 {
   font-family: var(--font-serif);
@@ -544,12 +546,12 @@ body::after {
   color: var(--white);
   margin-bottom: 8px;
 }
-.bonus-info p { font-size: 14px; color: var(--muted-light); line-height: 1.65; }
+.bonus-info p { font-size: 14px; color: var(--muted-light); line-height: 1.65; max-width: 54ch; }
 .bonus-value {
   margin-top: 12px;
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   color: var(--gold);
   border: 1px solid var(--gold-border);
@@ -646,7 +648,7 @@ body::after {
 }
 .seal-label {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--muted);
@@ -659,7 +661,7 @@ body::after {
   color: var(--white);
   margin-bottom: 16px;
 }
-.guarantee-text p { font-size: 15px; color: var(--muted-light); line-height: 1.75; }
+.guarantee-text p { font-size: 15px; color: var(--muted-light); line-height: 1.75; max-width: 56ch; }
 
 /* ── TESTIMONIALS ── */
 .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 52px; }
@@ -707,7 +709,7 @@ body::after {
 .lead-form { margin: 36px auto 0; max-width: 540px; border-radius: 6px; overflow: hidden; }
 .lead-form iframe { display: block; width: 100%; height: 520px; border: 0; margin: 0 auto; }
 @media (max-width: 480px) { .lead-form iframe { height: 640px; } }
-.lead-note { margin-top: 20px; font-size: 13px; color: var(--muted); line-height: 1.7; }
+.lead-note { margin: 20px auto 0; max-width: 52ch; font-size: 13px; color: var(--muted); line-height: 1.7; }
 .lead-note a { color: var(--gold); text-decoration: none; }
 .faq-list { margin-top: 48px; display: flex; flex-direction: column; }
 .faq-item { border-bottom: 1px solid rgba(200,164,90,0.1); }
@@ -776,7 +778,7 @@ footer {
 }
 .footer-links a { font-size: 12px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
 .footer-links a:hover { color: var(--gold); }
-footer p { font-size: 12px; color: var(--muted); max-width: 680px; margin: 0 auto; line-height: 1.8; }
+footer p { font-size: 12px; color: var(--muted); max-width: min(680px, 52ch); margin: 0 auto; line-height: 1.8; }
 
 /* ── STICKY BAR ── */
 .sticky-bar {
@@ -840,13 +842,28 @@ footer p { font-size: 12px; color: var(--muted); max-width: 680px; margin: 0 aut
   .proof-sep { display: none; }
   .price-card-top, .price-card-features, .price-card-cta { padding-left: 28px; padding-right: 28px; }
 }
+/* ── ACCESSIBILITY ── */
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
 </style>
 <script src="/consent.js" defer></script>
 </head>
 <body>
 
 <!-- TOP BAR -->
-<div class="top-bar">Digital Course — $47 One-Time (plus applicable sales tax) · No Monthly Fees · 30-Day Money-Back Guarantee</div>
+<div class="top-bar">Digital Course: $47 One-Time (plus applicable sales tax) · No Monthly Fees · 30-Day Money-Back Guarantee</div>
 
 <!-- STICKY BOTTOM BAR -->
 <div class="sticky-bar" id="stickyBar">
