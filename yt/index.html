@@ -92,6 +92,12 @@ footer p { margin: 14px 0 0; }
 .signup-note { font-size: 13px; color: var(--muted, #8a8a99); margin-top: 14px; }
 .mid-cta { border-left: 3px solid var(--gold); background: var(--ink-2); padding: 14px 18px; margin: 32px 0; border-radius: 4px; }
 .mid-cta p { margin: 0; }
+/* accessibility */
+html, body { overflow-x: hidden; overflow-x: clip; }
+main.wrap > p, main.wrap > ul, main.wrap > ol { max-width: 68ch; }
+.note { max-width: 60ch; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
 </style>
 <script src="/consent.js" defer></script>
 </head>
