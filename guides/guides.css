@@ -42,6 +42,8 @@ th { font-family: var(--mono); font-size: 12px; text-transform: uppercase; lette
 .yt-poster:hover { border-color: var(--gold); color: var(--off-white); }
 .yt-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
 .yt-title { font-family: var(--serif); font-size: 30px; line-height: 1.15; }
+.yt.wide { max-width: 540px; }
+.yt.wide .yt-poster, .yt.wide iframe { aspect-ratio: 16 / 9; }
 .yt-play { align-self: center; width: 72px; height: 72px; border-radius: 50%; background: var(--gold); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 26px; padding-left: 5px; transition: transform 0.2s; }
 .yt-poster:hover .yt-play { transform: scale(1.08); }
 .yt-brand { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 18px; }
